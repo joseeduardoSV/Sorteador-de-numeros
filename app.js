@@ -4,6 +4,11 @@ function sortear() {
     let deNumero = parseInt(document.getElementById('de').value);
     let ateNumero = parseInt(document.getElementById('ate').value);
 
+if (!quantidade || !deNumero || !ateNumero) {
+        alert('Por favor, preencha todos os campos corretamente antes de sortear os números.');
+        return;
+    }
+
 // validar se os campos foram preenchidos corretamente
     if (deNumero >= ateNumero) {
         alert('O valor "Do Número" deve ser menor que o valor de "Até o Número". Por favor, corrija os valores.');
@@ -58,10 +63,12 @@ function alterarstatusBotao(){
     if (botao.classList.contains('container__botao-desabilitado') ){
         botao.classList.remove('container__botao-desabilitado');
         botao.classList.add('container__botao');
+        botao.disabled = false;
 
     } else {
         botao.classList.remove('container__botao');
         botao.classList.add('container__botao-desabilitado');
+        botao.disabled = true;
     }
 }
 
